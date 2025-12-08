@@ -25,19 +25,17 @@ backend/
 │   └── main.py                   # FastAPI app factory, CORS, router registration, root endpoint
 ├── alembic/                      # Alembic migrations (env and versions)
 ├── alembic.ini                   # Alembic configuration
+├── .env                          # Stores environment variables
+├── .pre-commit-config.yaml       # Defines the pre-commit hooks 
 ├── requirements.txt              # Python dependencies
 ├── setup.cfg                     # Linting/config for flake8
 └── README.md
+
 ```
 
 ## Requirements
 - Python 3.11+ (recommend matching your local toolchain)
 - PostgreSQL
-
-Install Python dependencies:
-```bash
-pip install -r requirements.txt
-```
 
 ## Environment
 Configuration is loaded from `.env` (see `app/core/config.py`). Create `.env` in the project root with values similar to:
@@ -61,7 +59,8 @@ EMAIL_PORT=587
 EMAIL_USERNAME=user@example.com
 EMAIL_PASSWORD=yourpassword
 EMAIL_FROM=user@example.com
-FRONTEND_URL=http://localhost:3000
+
+FRONTEND_URL=http://127.0.0.1:8000
 ```
 
 ## Database & Migrations
